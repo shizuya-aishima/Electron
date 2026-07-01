@@ -16,6 +16,8 @@
     "dev:webpack": "cross-env NODE_ENV=\"development\" webpack --progress",
     "dev:electron": "wait-on dist/main.js dist/index.html && electronmon .",
     "build:win": "yarn build && electron-packager . --platform=win32 --arch=x64 --overwrite",
+    "build:mac": "yarn build && electron-packager . --platform=darwin --arch=arm64 --overwrite",
+    "build:mac-x64": "yarn build && electron-packager . --platform=darwin --arch=x64 --overwrite",
     "lint:es": "eslint 'src/**/*.{js,jsx,ts,tsx}'"
   },
   "eslintConfig": {

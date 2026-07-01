@@ -3,3 +3,5 @@ dist
 release
 node_modules
 electron-win32-x64
+electron-darwin-arm64
+electron-darwin-x64
