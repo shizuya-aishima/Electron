@@ -1,0 +1,67 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: electron
+
+jobs:
+  build-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: electron/yarn.lock
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn build:mac
+
+      - run: yarn build:mac-x64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-arm64
+          path: electron/electron-darwin-arm64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-x64
+          path: electron/electron-darwin-x64
+
+  build-win:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: electron/yarn.lock
+
+      - run: yarn install --frozen-lockfile
+
+      - run: yarn build:win
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win-x64
+          path: electron/electron-win32-x64
